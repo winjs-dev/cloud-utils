@@ -28,13 +28,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.20.0
+          # 使用 22.x 最新版：npm 12 要求 node ^22.22.2，精确锁定旧版本会导致 EBADENGINE
+          node-version: 22
           registry-url: 'https://registry.npmjs.org'
           scope: '@winner-fed'
           always-auth: true
 
-      - name: Update npm to latest
-        run: npm install -g npm@latest
+      # 锁定 npm 大版本，避免 npm@latest 的 node 版本要求漂移导致发版失败
+      - name: Update npm
+        run: npm install -g npm@12
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
