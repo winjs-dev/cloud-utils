@@ -27,12 +27,12 @@ export function accDiv(arg1: number, arg2: number): number {
   try {
     t1 = arg1.toString().split('.')[1].length;
   } catch (e) {
-    console.error(e);
+    t1 = 0;
   }
   try {
     t2 = arg2.toString().split('.')[1].length;
   } catch (e) {
-    console.error(e);
+    t2 = 0;
   }
 
   r1 = Number(arg1.toString().replace('.', ''));
