@@ -92,17 +92,18 @@ export function isNull(val: unknown): boolean {
 }
 
 /**
- * 判断是否为空值且未定义
+ * 判断是否为空值或未定义
  * @param val - 要判断的值
- * @returns {boolean} 是否为空值且未定义
+ * @returns {boolean} 是否为空值或未定义
+ * @deprecated 与 isNullOrUnDef 语义相同，请使用 isNullOrUnDef
  * @example
  *
- * isNullAndUnDef(null); // => false
- * isNullAndUnDef(undefined); // => false
+ * isNullAndUnDef(null); // => true
+ * isNullAndUnDef(undefined); // => true
  * isNullAndUnDef(''); // => false
  */
 export function isNullAndUnDef(val: unknown): boolean {
-  return isUnDef(val) && isNull(val);
+  return isUnDef(val) || isNull(val);
 }
 
 /**
@@ -143,7 +144,7 @@ export function isNumber(val: unknown): boolean {
  * isPromise({}); // => false
  */
 export function isPromise(val: unknown): boolean {
-  return is(val, 'Promise') && isObject(val) && isFunction((val as Promise<unknown>).then) && isFunction((val as Promise<unknown>).catch);
+  return is(val, 'Promise') && isFunction((val as Promise<unknown>).then) && isFunction((val as Promise<unknown>).catch);
 }
 
 /**
@@ -227,15 +228,17 @@ export function isWindow(val: unknown): boolean {
 
 /**
  * 判断是否为 Element 元素
+ * @description 通过 tagName 进行鸭子类型判定，兼容真实 DOM 节点（含 iframe 内元素、SVG 元素）及 SSR 环境
  * @param val - 要判断的值
  * @returns {boolean} 是否为 DOM 元素
  * @example
  *
  * isElement(document.createElement('div')); // => true
  * isElement({}); // => false
+ * isElement(null); // => false
  */
 export function isElement(val: unknown): boolean {
-  return isObject(val) && !!(val as { tagName?: string }).tagName;
+  return val !== null && typeof val === 'object' && !!(val as { tagName?: string }).tagName;
 }
 
 /**
