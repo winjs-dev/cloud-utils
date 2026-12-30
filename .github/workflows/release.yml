@@ -21,12 +21,12 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 10.14.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           # 使用 22.x 最新版：npm 12 要求 node ^22.22.2，精确锁定旧版本会导致 EBADENGINE
           node-version: 22
